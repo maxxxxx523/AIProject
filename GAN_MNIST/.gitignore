@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+
+MNIST/
+outputs/checkpoints/
+outputs/samples/
+outputs_cgan/checkpoints/
+outputs_cgan/samples/
+
+*.pt
+*.pth
+.DS_Store
+Thumbs.db
