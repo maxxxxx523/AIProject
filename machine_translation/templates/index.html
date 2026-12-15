@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>英德机器翻译 · 对话</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M14 20h20M24 14v6c0 10-5 16-12 19M18 27c3 6 8 10 14 12M34 50l10-24 10 24M38 41h12' fill='none' stroke='%23e0e7ff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5h8M8 3v2c0 4.5-2.2 7.5-5 9"></path>
+            <path d="M6 9c1.2 2.6 3.3 4.4 6 5.3"></path>
+            <path d="M13 21l4.2-10 4.2 10"></path>
+            <path d="M14.6 17h5.2"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>英德机器翻译</h1>
+          <p>Seq2Seq · Attention · LSTM / GRU</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <div class="model-switch" id="model-switch" role="group" aria-label="切换翻译模型" hidden></div>
+        <span class="model-badge" id="model-badge" title="正在读取模型信息">
+          <i class="status-dot" id="status-dot" aria-hidden="true"></i>
+          <span id="model-text">连接模型…</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="chat" id="chat">
+      <section class="welcome" id="welcome">
+        <div class="welcome-glow" aria-hidden="true"></div>
+        <span class="welcome-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5h8M8 3v2c0 4.5-2.2 7.5-5 9"></path>
+            <path d="M6 9c1.2 2.6 3.3 4.4 6 5.3"></path>
+            <path d="M13 21l4.2-10 4.2 10"></path>
+            <path d="M14.6 17h5.2"></path>
+          </svg>
+        </span>
+        <h2>输入英文，看见模型如何翻译</h2>
+        <p class="welcome-lead">每输入一句话，模型会先展示逐词解码的「思考过程」：生成了哪个德语词、置信度多高，以及此刻注意力落在原文的哪些词上，然后给出最终译文。</p>
+        <div class="examples" id="examples" aria-label="示例句子"></div>
+      </section>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    </main>
+
+    <footer class="composer-area">
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="20000" placeholder="输入英文句子，例如 Thank you very much."
+                  aria-label="待翻译的英文句子" spellcheck="false"></textarea>
+        <div class="composer-row">
+          <span class="composer-hint">Enter 翻译 · Shift + Enter 换行</span>
+          <button type="submit" class="send" id="send" aria-label="开始翻译" title="翻译">
+            <svg id="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"></path>
+              <path d="M5 12l7-7 7 7"></path>
+            </svg>
+            <svg id="stop-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+            </svg>
+          </button>
+        </div>
+      </form>
+      <p class="footnote" id="footnote">逐词贪心解码 · 模型完全在本地运行</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
