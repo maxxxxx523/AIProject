@@ -1,0 +1,24 @@
+# 数据集（体积大，按需自行解压/生成）
+datasets/
+VOCtrainval_11-May-2012.tar
+
+# 训练输出
+runs/
+*.cache
+
+# 预训练权重（保留根目录的 yolo26n.pt，忽略训练产物）
+*.pt
+!yolo26n.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
