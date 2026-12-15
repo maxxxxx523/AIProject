@@ -1,0 +1,22 @@
+# 数据集与训练产物
+datasets/
+runs/
+outputs/
+_smoke/
+
+# 上一版（语义分割）代码，仅作存档
+archive_semantic/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 权重与缓存
+*.pt
+*.onnx
+*.engine
+*.cache
+*.npy
